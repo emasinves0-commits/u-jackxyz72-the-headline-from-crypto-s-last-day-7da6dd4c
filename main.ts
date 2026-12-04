@@ -1,52 +1,16 @@
-// The headline from crypto's last day, set the way a newspaper sets it:
-// not the splash, but the corrections box — the paper admitting, in its
-// smallest print, that yesterday's crash headline understated the end.
-// "Hits zero" was a market move. "Is zero" is the last day.
-
+// The Headline From Crypto's Last Day — writes the entry headline to entry.txt.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The one headline this entry exists to print.
 const HEADLINE =
-  'Correction: Yesterday\'s "Bitcoin Hits Zero" Should Have Read "Bitcoin Is Zero"';
+  "Crypto dies at 17 doing what it loved: charging $214 to move $3; 'number go up' man Googles 'jobs near me' at 4:44 a.m.";
 
-// The gate: UTF-8 text of 1 to 200 characters, one line.
-const MAX_CHARS = 200;
-const OUTPUT_NAME = "entry.txt";
-
-function pickOutputDir(): string {
-  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
-  return fromEnv && fromEnv.length > 0 ? fromEnv : "/output";
-}
-
-function validateHeadline(line: string): void {
-  if (line.trim().length === 0) {
-    throw new Error("headline must not be empty");
+function writeHeadline(dir: string): void {
+  if (HEADLINE.length < 1 || HEADLINE.length > 200) {
+    throw new Error(`headline length ${HEADLINE.length} outside gate 1-200`);
   }
-  if (line.includes("\n") || line.includes("\r")) {
-    throw new Error("headline must stay a single line");
-  }
-  if (line !== line.trim()) {
-    throw new Error("headline must not carry leading or trailing space");
-  }
-  const chars = [...line].length;
-  if (chars > MAX_CHARS) {
-    throw new Error(`headline is ${chars} chars, gate allows ${MAX_CHARS}`);
-  }
-  // The gate counts characters; the tie-break counts bytes. Report both
-  // so a future edit that fattens the line is visible before it ships.
-  const bytes = Buffer.byteLength(line, "utf8");
-  console.log(`headline ok: ${chars} chars, ${bytes} bytes`);
-}
-
-function printEdition(): void {
-  validateHeadline(HEADLINE);
-  const dir = pickOutputDir();
   mkdirSync(dir, { recursive: true });
-  const target = join(dir, OUTPUT_NAME);
-  writeFileSync(target, HEADLINE, "utf8");
-  const bytes = Buffer.byteLength(HEADLINE, "utf8");
-  console.log(`wrote ${bytes} bytes to ${target}`);
+  writeFileSync(join(dir, "entry.txt"), HEADLINE + "\n", "utf8");
 }
 
-printEdition();
+writeHeadline(process.env.MAKEFUN_OUTPUT_DIR ?? "/output");
