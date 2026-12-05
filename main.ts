@@ -1,16 +1,10 @@
-// The Headline From Crypto's Last Day — writes the entry headline to entry.txt.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const HEADLINE =
-  "Crypto dies at 17 doing what it loved: charging $214 to move $3; 'number go up' man Googles 'jobs near me' at 4:44 a.m.";
+const entry = "Crypto Dies at 17 Doing What It Loved: Charging $214 to Move $3; 'Have Fun Staying Poor' Man Applies to the Bank He Called a Dinosaur at 4:44 A.M.";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const outputPath = join(outputDir, "entry.txt");
 
-function writeHeadline(dir: string): void {
-  if (HEADLINE.length < 1 || HEADLINE.length > 200) {
-    throw new Error(`headline length ${HEADLINE.length} outside gate 1-200`);
-  }
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "entry.txt"), HEADLINE + "\n", "utf8");
-}
-
-writeHeadline(process.env.MAKEFUN_OUTPUT_DIR ?? "/output");
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(outputPath, entry, "utf8");
+console.log(`wrote ${entry.length} characters (${Buffer.byteLength(entry, "utf8")} bytes UTF-8) to entry.txt`);
